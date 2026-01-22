@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0066ff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Guadagna guardando video TikTok</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16953731108"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-16953731108');
+    </script>
+
+    <!-- Event snippet for pixel conversion page -->
+    <script>
+        function gtag_report_conversion(url) {
+            var callback = function() {
+                if (typeof(url) != 'undefined') {
+                    window.location = url;
+                }
+            };
+            gtag('event', 'conversion', {
+                'send_to': 'AW-16953731108/8c6wCIXD1sYaEKTQlZQ_',
+                'event_callback': callback
+            });
+            return false;
+        }
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Получаем subid и pixel из URL браузера
+            const urlParams = new URLSearchParams(window.location.search);
+            // Пытаемся найти параметр 'subid', 's' или 'sid'. Если нет - пустая строка.
+            const subid = urlParams.get('subid') || urlParams.get('s') || urlParams.get('sid') || '';
+            const pixel = urlParams.get('pixel');
+
+            // 2. Формируем ссылку на Telegram
+            // Если subid есть, подставляем его. Если нет - ссылка будет без параметра start
+            let telegramLink = "https://moatelca.space/9SvXGhbL";
+            if (subid) {
+                telegramLink += "?start=" + subid;
+            } else {
+                // Если subid не передан, можно оставить метку по умолчанию или убрать
+                telegramLink += "?start={subid:_}"; 
+            }
+
+            // 3. Логика для Google Ads (сохранение меток)
+            function getCid(name) {
+                const value = `; ${document.cookie}`;
+                const parts = value.split(`; ${name}=`);
+                if (parts.length === 2) {
+                    const fullCookieValue = parts.pop().split(';').shift();
+                    if (fullCookieValue.split('.').length >= 4) {
+                        return fullCookieValue.split('.')[2] + '.' + fullCookieValue.split('.')[3];
+                    }
+                }
+                return null;
+            }
+            const cid = getCid('_ga');
+
+            // 4. Находим все кнопки и обновляем их
+            var buttons = document.querySelectorAll('.btn-primary');
+            buttons.forEach(function(button) {
+                // Сохраняем базовую ссылку
+                button.setAttribute('data-url', telegramLink);
+
+                // Добавляем параметры для трекинга Google
+                var keywordParam = urlParams.get('utm_term') || '';
+                var gclidParam = urlParams.get('gclid') || '';
+                
+                var separator = telegramLink.indexOf('?') !== -1 ? '&' : '?';
+                var cidStr = cid ? "&cid=" + cid : "";
+                
+                // Финальная ссылка с метками
+                var finalUrl = telegramLink + separator + "utm_term=" + keywordParam + "&gclid=" + gclidParam + cidStr;
+                
+                // Устанавливаем событие клика
+                button.onclick = function() {
+                    return gtag_report_conversion(finalUrl);
+                };
+            });
+
+            // 5. Обработка Пикселя Facebook (Cookie)
+            if (pixel) {
+                let expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toUTCString();
+                document.cookie = `pixel=${pixel}; expires=${expires}; path=/`;
+            }
+
+            // 6. Постбэк (аналог red.php)
+            // Если есть subid, отправляем запрос на сервер через картинку (чтобы обойти CORS/PHP ограничения)
+            if (subid) {
+                const postbackUrl = `http://5.129.218.18/60b92e4/postback?subid=${subid}&status=lead&payout=0`;
+                const img = new Image();
+                img.src = postbackUrl;
+                console.log('Postback fired via Image pixel');
+            }
+        });
+    </script>
+
+    <style>
+        /* Footer Styles */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        footer a {
+            color: #666;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #0066ff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="earnings-ticker">
+        <div class="ticker-wrapper">
+            <div class="ticker-content" id="ticker-content">
+                <div class="ticker-item">
+                    <strong>Alex</strong> ha guadagnato
+                    <span class="amount">€15</span> 5 minuti fa
+                </div>
+                <div class="ticker-item">
+                    <strong>Maria</strong> ha guadagnato
+                    <span class="amount">€20</span> 7 minuti fa
+                </div>
+                <div class="ticker-item">
+                    <strong>John</strong> ha guadagnato
+                    <span class="amount">€30</span> 10 minuti fa
+                </div>
+                <div class="ticker-item">
+                    <strong>Emma</strong> ha guadagnato
+                    <span class="amount">€12</span> 15 minuti fa
+                </div>
+                <div class="ticker-item">
+                    <strong>David</strong> ha guadagnato
+                    <span class="amount">€25</span> 20 minuti fa
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>TikTok<span>Rewards</span></h1>
+            </div>
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#how-it-works">Come funziona</a></li>
+                    <li>
+                        <!-- Ссылка формируется JS -->
+                        <button class="btn-primary">Iscriviti ora</button>
+                    </li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="mobile-nav" id="mobile-nav">
+                <ul>
+                    <li><a href="#how-it-works">Come funziona</a></li>
+                    <li>
+                        <button class="btn-primary">Iscriviti ora</button>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <main>
+            <section id="how-it-works" class="intro-block">
+                <div class="intro-content">
+                    <h2>Guadagna denaro guardando video TikTok</h2>
+                    <p class="subtitle">
+                        Guadagna 2€ per ogni video che guardi. È semplicissimo!
+                    </p>
+
+                    <div class="active-users">
+                        <div class="active-users-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="active-users-text">
+                            <span id="active-users-count">1.248</span>
+                            utenti stanno guadagnando ora
+                        </div>
+                    </div>
+
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Guarda i video</h3>
+                                <p>Sfoglia contenuti divertenti su TikTok</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                    <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                    <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Guarda fino alla fine</h3>
+                                <p>Guarda il video completo per essere idoneo al pagamento</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Ricevi il pagamento</h3>
+                                <p>Guadagna 2€ per video, depositati direttamente sul tuo conto</p>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary btn-large">Inizia a guadagnare ora</button>
+                    </div>
+                </div>
+                <div class="intro-calculator">
+                    <div class="calculator-card">
+                        <div class="calculator-header">
+                            <h3>Calcolatore di Guadagni</h3>
+                        </div>
+                        <div class="calculator-body">
+                            <div class="slider-container">
+                                <label for="video-slider-intro">Numero di video: <span id="video-count-intro">0</span></label>
+                                <input type="range" min="0" max="150" value="0" class="slider" id="video-slider-intro" />
+                                <div class="slider-labels">
+                                    <span>0</span>
+                                    <span>50</span>
+                                    <span>100</span>
+                                    <span>150</span>
+                                </div>
+                            </div>
+
+                            <div class="earnings-display">
+                                <div class="earnings-box">
+                                    <h4>I tuoi guadagni potenziali</h4>
+                                    <div class="earnings-amount">
+                                        €<span id="earnings-intro">0</span>
+                                    </div>
+                                    <p>Basato su 2€ per video</p>
+                                </div>
+                            </div>
+
+                            <div class="time-estimate">
+                                <p>Tempo stimato: <span id="time-estimate-intro">0 minuti</span></p>
+                            </div>
+
+                            <button class="btn-primary btn-full">Inizia a guadagnare ora</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <a href="policy.html" target="_blank">Informativa sulla Privacy</a> |
+            <a href="disclaimer.html" target="_blank">Esclusione di Responsabilità</a>
+            <br><br>
+            &copy; <span id="year">2024</span> TikTok Rewards. Tutti i diritti riservati.
+            <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+        </footer>
+    </div>
+
+    <div class="notification-popup" id="notification-popup">
+        <div class="notification-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+        </div>
+        <div class="notification-content">
+            <h4 id="notification-title">Nuovo prelievo!</h4>
+            <p id="notification-message">
+                Qualcuno ha appena prelevato €300 e ha ricevuto un bonus di €10!
+            </p>
+        </div>
+        <button class="notification-close" id="notification-close">
+            &times;
+        </button>
+    </div>
+
+    <script>
+    function sendPixelEvent() {
+        let match = document.cookie.match(/pixel=([^;]+)/);
+        let pixel = match ? match[1] : null;
+
+        if (!pixel) return;
+
+        const img = document.createElement('img')
+        img.setAttribute('height', '1')
+        img.setAttribute('width', '1')
+        img.setAttribute('src', 'https://www.facebook.com/tr?id=' + pixel + '&ev=CompleteRegistration&noscript=1')
+        document.body.appendChild(img);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const buttons = document.querySelectorAll('.btn-primary');
+        buttons.forEach(button => {
+            button.addEventListener('click', sendPixelEvent);
+        });
+    });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
